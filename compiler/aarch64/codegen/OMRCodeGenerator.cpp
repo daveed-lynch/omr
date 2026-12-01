@@ -270,10 +270,10 @@ void OMR::ARM64::CodeGenerator::doBinaryEncoding()
 
     tempInstruction = data.cursorInstruction;
 
-    if (data.recomp != NULL) {
-        tempInstruction = data.recomp->generatePrologue(tempInstruction);
-    }
-
+    // The counting recompilation prologue (Recompilation::generatePrologue()) is not
+    // generated here. It must be placed after the interpreter entry glue, which is
+    // emitted by the linkage's createPrologue(), so createPrologue() is responsible
+    // for calling it.
     getLinkage()->createPrologue(tempInstruction);
 
     while (data.cursorInstruction) {
